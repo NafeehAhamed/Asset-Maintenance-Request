@@ -1,0 +1,70 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-05-06 20:05:11.882393",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "filters": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project ID",
+   "mandatory": 0,
+   "options": "Project",
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "mandatory": 0,
+   "wildcard_filter": 0
+  },
+  {
+   "fieldname": "work_state",
+   "fieldtype": "Select",
+   "label": "Status",
+   "mandatory": 0,
+   "options": "\nDraft\nEstimator Approval\nFinal Approved\nFinal Reject",
+   "wildcard_filter": 0
+  }
+ ],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-05-07 10:20:11.220843",
+ "modified_by": "Administrator",
+ "module": "Estimation Nafeeh",
+ "name": "Project Estimation Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "query": "SELECT\n    name AS \"Estimation ID:Link/Estimation Form:130\",\n    customer_name AS \"Customer Name:Data:180\",\n    project_id AS \"Project ID:Link/Project:130\",\n    project_name AS \"Project Name:Data:180\",\n    expected_start_date AS \"Expected Start Date:Date:130\",\n    expected_end_date AS \"Expected End Date:Date:130\",\n    total_no_of_employees AS \"Total No of Employees:Int:130\",\n    total_estimated_amount AS \"Total Estimated Amount:Currency:180\",\n    workflow_state AS \"Status:Data:130\",\n    created_on AS \"Created On:Date:130\",\n    created_by AS \"Created By:Data:180\"\n\nFROM `tabEstimation form`\nWHERE\n    (IFNULL(%(project)s, '') = ''\n        OR project_id = %(project)s)\n\n    AND (IFNULL(%(customer)s, '') = ''\n        OR customer_name LIKE CONCAT('%%', %(customer)s, '%%'))\n\n    AND (IFNULL(%(from_date)s, '') = ''\n        OR expected_start_date >= %(from_date)s)\n\n    AND (IFNULL(%(to_date)s, '') = ''\n        OR expected_end_date <= %(to_date)s)\n\n    AND (IFNULL(%(work_state)s, '') = ''\n        OR workflow_state = %(work_state)s)\n        \nORDER BY creation DESC",
+ "ref_doctype": "Estimation form",
+ "report_name": "Project Estimation Summary",
+ "report_type": "Query Report",
+ "roles": [
+  {
+   "role": "Accounts Manager"
+  },
+  {
+   "role": "Accounts User"
+  }
+ ],
+ "timeout": 0
+}
