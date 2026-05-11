@@ -248,6 +248,35 @@ app_license = "mit"
 # ignore_translatable_strings_from = []
 
 fixtures = [
-    "Report",
-    "Workflow"
+
+    {
+        "dt": "Custom Field"
+    },
+
+    {
+        "dt": "Client Script"
+    },
+
+    {
+        "dt": "Server Script"
+    },
+
+    {
+        "dt": "Workflow",
+        "filters":[["name", "=", "Asset Maintenance Workflow"]]
+    },
+    {
+        "dt": "Number Card"
+    },
+    {
+        "dt":"Dashboard Chart"
+    }
 ]
+doc_events = {
+
+    "Task": {
+
+        "after_save":
+        "estimation_nafeeh.task_status.update_maintenance_request"
+    }
+}
